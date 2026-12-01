@@ -22,12 +22,43 @@ form input {
 }
 
 .doing{
+    color: transparent;
+    @apply text-lg md:text-2xl
+}
+
+.login .doing {
     background: linear-gradient(
         to right, 
         var(--color-info) 0%,
         var(--color-accent) 40% 100%
     );
-    color: transparent;
     background-clip: text;
-    @apply text-lg md:text-2xl
+}
+
+.create .doing {
+    background: linear-gradient(
+        to right, 
+        var(--color-accent) 30% 100%,
+        var(--color-info) 70% 100%
+    );
+    background-clip: text;
+}
+
+.reset .doing {
+    background: linear-gradient(
+        to right, 
+        var(--color-warning),
+        var(--color-warning-content) 85%
+    );
+    background-clip: text;
+}
+
+.changePass .doing {
+    background: var(--color-primary);
+    background-clip: text;
+}
+
+.confirm .doing {
+    background: var(--color-accent);
+    background-clip: text;
 }
