@@ -1,5 +1,8 @@
-<main class="flex flex-col h-full">
-    <h1>Inicia sesión</h1>
+<main class="flex flex-col register md:w-[50%] md:my-0 md:mx-auto">
+    <div class="doing">
+        <h1>DOing</h1>
+        <p>Crea y administra tus actividades.</p>
+    </div>
     <form action="/login" method="post" class="w-full mt-5">
         <fieldset class="fieldset">
             <legend class="fieldset-legend">Correo electrónico</legend>
