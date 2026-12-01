@@ -1,6 +1,11 @@
-<main>
+<main class="create">
+    <a href="/login">Volver a inicio de sesión</a>
+    <div class="doing">
+        <h1>DOing</h1>
+        <p>Crea y administra tus actividades.</p>
+    </div>
     <form action="/account/create" method="post">
-        <h1>Crear cuenta</h1>
+        <h2>Crear cuenta</h2>
         <fieldset class="fieldset">
             <legend for="name" class="fieldset-legend">Nombre de usuario</legend>
             <input type="text" class="input" name="name" value="<?php echo old('name') ?>">
