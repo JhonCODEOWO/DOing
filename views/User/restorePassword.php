@@ -3,6 +3,15 @@
         <h1>DOing</h1>
         <p>Crea y administra tus actividades.</p>
     </div>
+    <?php if(old('mailSent')): ?>
+        <div class="alert alert-success my-5 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m4 12l6 6L20 6" />
+            </svg>
+            <p><?php echo old('mailSent') ?></p>
+        </div>
+    <?php endif ?>
     <div class="flex items-center gap-x-3">
         <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
             <path d="M0 0h24v24H0z" fill="none" />
@@ -21,8 +30,8 @@
     <form action="/account/restorePassword" method="post">
         <fieldset class="fieldset">
             <legend for="name" class="fieldset-legend">Correo electrónico</legend>
-            <input type="text" class="input" name="email">
-            <p class="label text-error"></p>
+            <input type="text" class="input" name="email" placeholder="El correo de la cuenta a restablecer.">
+            <p class="label text-error"><?php echo error("email") ?></p>
         </fieldset>
         <input type="submit" value="Identificar cuenta." class="btn btn-warning">
     </form>
