@@ -232,6 +232,19 @@ class ActiveRecord {
         return $result[0];
     }
 
+    /**
+     * Get a specific record by a condition
+     * 
+     * @TODO Implement dynamic comparisons.
+     */
+    public static function where(string $column, string $value): static | null {
+        $query = "SELECT * FROM " . static::$table .  " WHERE $column = '$value'";
+        
+        $result = self::execQuery($query);
+
+        return $result[0] ?? null;
+    }
+
     public static function execQuery(string $query): array{
         $result = self::$db->query($query);
 
