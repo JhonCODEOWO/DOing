@@ -20,3 +20,14 @@ h3 {
 form input {
     @apply w-full
 }
+
+.register .doing{
+    background: linear-gradient(
+        to right, 
+        var(--color-info) 0%,
+        var(--color-accent) 40% 100%
+    );
+    color: transparent;
+    background-clip: text;
+    @apply text-lg md:text-2xl
+}
