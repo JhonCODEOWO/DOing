@@ -17,7 +17,7 @@ class AuthController {
         $body = $req->getBody();
 
         $validator = new Validator($body, [
-            "email" => 'required|exists:users,id',
+            "email" => 'required|exists:users,email',
             "password" => 'required',
         ]);
 
