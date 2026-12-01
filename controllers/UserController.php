@@ -4,6 +4,7 @@ namespace Controllers;
 
 use Core\JustArray\JustArray;
 use Core\Mailer\Mailer;
+use Core\Session;
 use Core\Validator;
 use Error;
 use Exception;
@@ -85,7 +86,38 @@ class UserController {
     }
 
     function requestRestorePassword(Request $req){
+        $body = $req->getBody();
+        $validator = new Validator($body, [
+            "email" => "required|email|exists:users,email"
+        ]);
 
+        $errorBag = $validator->validate();
+
+        if($errorBag->hasErrors()) redirectTo("/account/restorePassword");
+
+        $user = User::where("email", JustArray::find($body, "email"));
+
+        if($user->confirmed !== '1' || strlen($user->token) !== 0) {
+            $errorBag->add("It seems you have another confirmation waiting to be completed before, finish it and try again", "email", true);
+            redirectTo("/account/restorePassword");
+        }
+
+        try {
+            $result = $user->update(["token" => uniqid()]);
+            if(!$result) throw new Error("Can't update token successfully.");
+
+            $mailer = new Mailer([], [$result->email], "Restablecer contraseña");
+            $mailer->useTemplate("restorePassword", [
+                "name" => $result->name,
+                "token" => $result->token
+            ]);
+            $mailer->send();
+
+            Session::flash("old.mailSent", "Hemos enviado un correo electrónico para el restablecimiento de tu cuenta.");
+            redirectTo("/account/restorePassword");
+        } catch (Exception $ex) {
+            debug($ex->getMessage());
+        }
     }
 
     function resetPassword(Request $req){
