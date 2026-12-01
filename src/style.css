@@ -21,7 +21,7 @@ form input {
     @apply w-full
 }
 
-.register .doing{
+.doing{
     background: linear-gradient(
         to right, 
         var(--color-info) 0%,
