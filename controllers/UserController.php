@@ -140,5 +140,7 @@ class UserController {
         $user->update(["password" => password_hash($password, PASSWORD_BCRYPT), "token" => '']);
 
         //Redirect to login or to a information page.
+        Session::flash('old.message', "Password changed successfully.");
+        redirectTo("/login");
     }
 }
