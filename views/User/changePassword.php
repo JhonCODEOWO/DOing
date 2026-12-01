@@ -3,7 +3,7 @@
         <h1>DOing</h1>
         <p>Crea y administra tus actividades.</p>
     </div>
-    <form action="/resetPassword" method="post">
+    <form action="/account/resetPassword" method="post">
         <div class="flex gap-x-3 items-center">
             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
                 <path d="M0 0h48v48H0z" fill="none" />
@@ -14,15 +14,18 @@
 
             <h2>Ingresa tu nueva contraseña</h2>
         </div>
+        <?php if(error("token")): ?>
+            <p class="alert alert-error"><?php echo error("token") ?></p>
+        <?php endif ?>
         <fieldset class="fieldset">
             <legend for="name" class="fieldset-legend">Contraseña nueva</legend>
             <input type="password" class="input" name="password">
-            <p class="label text-error"></p>
+            <p class="label text-error"><?php echo error("password") ?></p>
         </fieldset>
         <fieldset class="fieldset">
             <legend for="name" class="fieldset-legend">Confirma la nueva contraseña</legend>
             <input type="password" class="input" name="password_confirmation">
-            <p class="label text-error"></p>
+            <p class="label text-error"><?php echo error("password_confirmation")?> </p>
         </fieldset>
         <input type="hidden" name="token" value="<?php echo $token ?>">
         <button type="submit" class="btn btn-primary">Cambiar contraseña</button>
