@@ -2,7 +2,12 @@
 
 namespace Controllers;
 
+use Core\JustArray\JustArray;
+use Core\Mailer\Mailer;
 use Core\Validator;
+use Error;
+use Exception;
+use Models\User;
 use Routes\Request;
 
 class UserController {
@@ -16,28 +21,59 @@ class UserController {
         $validator = new Validator($body, [
             "name" => 'required',
             "last_name" => 'required',
-            "email" => 'required|email',
-            "password" => 'required',
-            "password_confirmation" => 'required|confirmed:password',
+            "email" => 'required|email|unique:users,email',
+            "password" => 'required|minLength:8',
+            "password_confirmation" => 'required|confirmed:password|minLength:8',
         ]);
 
         $errorBag = $validator->validate();
 
+        $user = User::where('email', JustArray::find($body, "email"));
+
         if($errorBag->hasErrors()) redirectTo("/account/create");
 
+        $token = uniqid();
         //Create account
+        $user = new User($body);
+        $user->rehydrate([
+            "token" => $token, 
+            "password" => password_hash(JustArray::find($body, 'password'), PASSWORD_BCRYPT)
+        ]);
 
-        //Send a email if success
+        try {
+            $user->save();
+            //Send a email if success
+            $mailer = new Mailer();
 
-        redirectTo("account/confirm");
+            $mailer->from();
+            $mailer->to(["jjv20618@gmail.com"]);
+            $mailer->subject("Confirm your account.");
+            $mailer->useTemplate("confirmAccount", ["token" => $user->token]);
+            $mailer->send();
+
+            redirectTo("/account/confirm");
+        } catch (Exception $ex) {
+            $error = $ex->getMessage();
+            throw new Error("An error unexpected has occurred $error");
+        }
     }
 
     function confirm(){
         view("User/confirm", [], "Layouts/auth");
     }
 
-    function accountConfirmed(){
-        view("User/confirmedAccount", []);
+    function accountConfirmed(Request $req){
+        $result = false;
+        $token = $req->getUrlParamValue('token');
+
+        $user = User::where('token', $token);
+
+        if($user && $user->confirmed === '0'){
+            $user->update(["confirmed" => "1", "token" => ""]);
+            $result = true;
+        }
+
+        view("User/accountConfirmed", ["result" => $result], "Layouts/auth");
     }
 
     function delete(){
