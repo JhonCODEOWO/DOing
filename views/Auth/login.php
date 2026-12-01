@@ -3,6 +3,9 @@
         <h1>DOing</h1>
         <p>Crea y administra tus actividades.</p>
     </div>
+    <?php if(old('message')): ?>
+        <p class="alert alert-info"><?php echo old("message") ?></p>
+    <?php endif ?>
     <form action="/login" method="post" class="w-full mt-5">
         <fieldset class="fieldset">
             <legend class="fieldset-legend">Correo electrónico</legend>
