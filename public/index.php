@@ -35,7 +35,7 @@ $router->get("account/confirm/{token}", [UserController::class, 'accountConfirme
 $router->get('account/restorePassword', [UserController::class, 'restorePassword']);
 $router->post('account/restorePassword', [UserController::class, 'requestRestorePassword']);
 $router->get('account/resetPassword/{token}', [UserController::class, 'resetPassword']);
-$router->post('account/resetPassword/{token}', [UserController::class, 'changePassword']);
+$router->post('account/resetPassword', [UserController::class, 'changePassword']);
 
 /**
  * if you want use a controller instead
