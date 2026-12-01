@@ -44,11 +44,7 @@ class UserController {
         try {
             $user->save();
             //Send a email if success
-            $mailer = new Mailer();
-
-            $mailer->from();
-            $mailer->to(["jjv20618@gmail.com"]);
-            $mailer->subject("Confirm your account.");
+            $mailer = new Mailer([], ["jjv20618@gmail.com"], "Confirm your account.");
             $mailer->useTemplate("confirmAccount", ["token" => $user->token]);
             $mailer->send();
 
@@ -126,7 +122,23 @@ class UserController {
         ], "Layouts/auth");
     }
 
-    function changePassword(){
+    function changePassword(Request $req){
+        $body = $req->getBody();
+        $token = JustArray::find($body, 'token');
 
+        $validator = new Validator($body, [
+            "password" => "required|minLength:8",
+            "password_confirmation" => "required|minLength:8|confirmed:password",
+            "token" => "required|minLength:13|exists:users,token"
+        ]);
+
+        $errorBag = $validator->validate();
+        if($errorBag->hasErrors()) redirectTo("/account/resetPassword/$token");
+        
+        $password = JustArray::find($body, "password");
+        $user = User::where('token', $token);
+        $user->update(["password" => password_hash($password, PASSWORD_BCRYPT), "token" => '']);
+
+        //Redirect to login or to a information page.
     }
 }
