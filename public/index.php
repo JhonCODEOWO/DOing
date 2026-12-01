@@ -29,7 +29,7 @@ $router->post("/account/delete/{id}", [UserController::class, 'delete']);
 
 //Paths to render information
 $router->get("account/confirm", [UserController::class, 'confirm']);
-$router->get("account/accountConfirmed", [UserController::class, 'accountConfirmed']);
+$router->get("account/confirm/{token}", [UserController::class, 'accountConfirmed']);
 
 //Restore password paths
 $router->get('account/restorePassword', [UserController::class, 'restorePassword']);
