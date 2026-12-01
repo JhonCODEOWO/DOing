@@ -53,7 +53,9 @@ class UserController {
     }
 
     function resetPassword(Request $req){
-        view("User/resetPassword", [], "Layouts/auth");
+        view("User/changePassword", [
+            "token" => $req->getUrlParamValue('token')
+        ], "Layouts/auth");
     }
 
     function changePassword(){
