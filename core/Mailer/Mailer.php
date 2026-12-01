@@ -11,11 +11,17 @@ class Mailer {
 
     private ?PHPMailer $mailer;
 
-    public function __construct()
+    public function __construct(array $fromData, array $to, string $subject)
     {
+        $from = $fromData->from ?? $_ENV['MAIL_FROM'];
+        $name = $fromData->name ?? $_ENV['MAIL_FROM_NAME'];
         $this->mailer = new PHPMailer();
 
         $this->configure($_ENV['MAIL_MAILER'], $_ENV['MAIL_SECURE_PROTOCOL']);
+
+        $this->from($from, $name);
+        $this->to($to);
+        $this->subject($subject);
     }
     
     /**
