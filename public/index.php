@@ -13,6 +13,8 @@ $router = new Router();
 
 //Registering routes.
 $router->get('/', [ProjectsController::class, 'index'], [AuthMiddleware::class]);
+$router->get('/newProject', [ProjectsController::class, 'create'], [AuthMiddleware::class]);
+$router->post('/newProject', [ProjectsController::class, 'store'], [AuthMiddleware::class]);
 $router->get('/profile', [UserController::class, 'viewProfile'], [AuthMiddleware::class]);
 
 //Auth paths
