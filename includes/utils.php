@@ -4,6 +4,7 @@ use Core\Auth;
 use Core\Errors;
 use Core\JustArray\JustArray;
 use Core\Session;
+use Routes\Router;
 
 define('FUNCIONES_URL', __DIR__ . "/funciones/funciones.php");
 define('TEMPLATES_URL', __DIR__ . "/templates");
@@ -145,4 +146,15 @@ function old(?string $path): mixed{
  */
 function Auth() : string{
     return Auth::class;
+}
+
+/**
+ *  Checks if the current path match against the path given by args ignoring queryParams
+ * only works with paths without URL Params.
+ * @param string $wantedPath The path to check against current path.
+ * @return bool `True` if is the same path `false` otherwise.
+ */
+function matchInCurrentPath(string $wantedPath): bool{
+    [$path, $queryStrings] = explode("?", $_SERVER['REQUEST_URI']);
+    return $path === $wantedPath;
 }
