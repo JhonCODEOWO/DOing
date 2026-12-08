@@ -4,6 +4,7 @@ use Controllers\AuthController;
 use Controllers\ProjectsController;
 use Controllers\UserController;
 use Core\JustArray\JustArray;
+use Middlewares\AuthMiddleware;
 use Routes\Router;
 
 require_once __DIR__ . '/../includes/app.php';
@@ -11,12 +12,12 @@ require_once __DIR__ . '/../includes/app.php';
 $router = new Router();
 
 //Registering routes.
-$router->get('/', [ProjectsController::class, 'index']);
+$router->get('/', [ProjectsController::class, 'index'], [AuthMiddleware::class]);
 
 //Auth paths
 $router->get('/login', [AuthController::class, 'login']);
 $router->post('/login', [AuthController::class, 'loginIn']);
-$router->post('/logout', [AuthController::class, 'logout']);
+$router->get('/logout', [AuthController::class, 'logout']);
 
 //User management
 $router->get("/account/create", [UserController::class, 'create']);
