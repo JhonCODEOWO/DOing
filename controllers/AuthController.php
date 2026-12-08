@@ -4,6 +4,7 @@ namespace Controllers;
 
 use Core\Auth;
 use Core\JustArray\JustArray;
+use Core\Session;
 use Core\Validator;
 use Models\User;
 use Routes\Request;
@@ -36,6 +37,18 @@ class AuthController {
             redirectTo("/login");
         }
 
+        $user = User::find($user["id"]);
+
+        if($user->confirmed != 1) {
+            Session::flash('old.message', "Para poder acceder primero debes confirmar tu cuenta, revisa tu bandeja de entrada en tu correo.");
+            redirectTo("/login");
+        }
+
+        //Login the user...
+        // Auth::login([
+        //     "id" => $user->id,
+        //     "modelClassName" => User::class,
+        // ]);
         redirectTo("/");
     }
     function logout(Request $req){
