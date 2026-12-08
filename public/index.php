@@ -1,11 +1,9 @@
 <?php
 
 use Controllers\AuthController;
+use Controllers\ProjectsController;
 use Controllers\UserController;
 use Core\JustArray\JustArray;
-use Core\Validator;
-use Models\User;
-use Routes\Request;
 use Routes\Router;
 
 require_once __DIR__ . '/../includes/app.php';
@@ -13,9 +11,7 @@ require_once __DIR__ . '/../includes/app.php';
 $router = new Router();
 
 //Registering routes.
-$router->get('/', function(Request $request) {
-    view('index', []);
-});
+$router->get('/', [ProjectsController::class, 'index']);
 
 //Auth paths
 $router->get('/login', [AuthController::class, 'login']);
