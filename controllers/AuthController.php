@@ -45,10 +45,10 @@ class AuthController {
         }
 
         //Login the user...
-        // Auth::login([
-        //     "id" => $user->id,
-        //     "modelClassName" => User::class,
-        // ]);
+        Auth::login([
+            "id" => $user->id,
+            "modelClassName" => User::class,
+        ]);
         redirectTo("/");
     }
     function logout(Request $req){
