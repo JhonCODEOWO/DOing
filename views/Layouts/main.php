@@ -21,14 +21,14 @@
     <div class="h-[calc(100dvh-70px)] flex">
         <aside class="h-full bg-base-200 layout-aside">
             <nav class="">
-                <a href="/">
+                <a href="/" class="<?php echo (matchInCurrentPath("/"))? "text-info": "" ?>">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512">
                         <path d="M0 0h512v512H0z" fill="none" />
                         <path fill="currentColor" fill-rule="evenodd" d="m256 34.347l192 110.851v221.703L256 477.752L64 366.901V145.198zM106.666 192.001v150.266l128 73.9V265.902zm298.667.001l-128 73.9v150.265l128-73.9zM256 83.614l-125.867 72.67L256 228.952l125.867-72.67z" />
                     </svg>
                     Proyectos
                 </a>
-                <a href="/newProject">
+                <a href="/newProject" class="<?php echo (matchInCurrentPath("/newProject"))? "text-info": "" ?>">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512">
                         <path d="M0 0h512v512H0z" fill="none" />
                         <path fill="currentColor" fill-rule="evenodd" d="m256 34.347l192 110.851v132.135h-42.667v-85.331l-128 73.9v199.533L256 477.752L64 366.901V145.198zm149.333 264.32v64h64v42.667l-64-.001v64h-42.666l-.001-64h-64v-42.666h64v-64zM106.666 192.001v150.266l128 73.9V265.902zM256 83.614l-125.867 72.67L256 228.952l125.867-72.67z" />
@@ -52,7 +52,7 @@
 
                     <div class="toolbox bottom-[calc(100%+5px)] bg-base-100 w-full p-1.5 rounded">
                         <ul class="flex flex-col gap-y-1">
-                            <a href="">
+                            <a href="/profile" class="<?php echo (matchInCurrentPath("/profile"))? "text-info": "" ?>">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 32">
                                     <path d="M0 0h32v32H0z" fill="none" />
                                     <path fill="currentColor" d="M12 4a5 5 0 1 1-5 5a5 5 0 0 1 5-5m0-2a7 7 0 1 0 7 7a7 7 0 0 0-7-7m10 28h-2v-5a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5v5H2v-5a7 7 0 0 1 7-7h6a7 7 0 0 1 7 7Zm0-26h10v2H22zm0 5h10v2H22zm0 5h7v2h-7z" />
@@ -73,7 +73,7 @@
                 </a>
             </nav>
         </aside>
-        <main class="h-full overflow-y-auto">
+        <main class="h-full overflow-y-auto flex-1">
             <?php echo $content ?>
         </main>
     </div>
