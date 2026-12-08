@@ -1,4 +1,4 @@
-<main class="flex flex-col register md:w-[50%] md:my-0 md:mx-auto login">
+<main class="flex flex-col register login">
     <div class="doing">
         <h1>DOing</h1>
         <p>Crea y administra tus actividades.</p>

@@ -8,7 +8,7 @@
     <script src="/build/main.js"></script>
 </head>
 <body class="h-dvh">
-    <div class="p-3">
+    <div class="p-3 md:w-[50%] md:my-0 md:mx-auto">
         <?php echo $content ?>
     </div>
 </body>
