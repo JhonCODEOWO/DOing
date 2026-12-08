@@ -52,6 +52,7 @@ class AuthController {
         redirectTo("/");
     }
     function logout(Request $req){
-
+        Auth::logout();
+        redirectTo("/");
     }
 }
