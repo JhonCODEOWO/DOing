@@ -143,4 +143,8 @@ class UserController {
         Session::flash('old.message', "Password changed successfully.");
         redirectTo("/login");
     }
+
+    function viewProfile(){
+        view("Projects/profile", [], "Layouts/main");
+    }
 }
