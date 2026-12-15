@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./css/projects/projects.css";
+@import "./css/modal/modal.css";
 @plugin "daisyui";
+
 
 h1, h2, h3 {
     @apply font-bold
