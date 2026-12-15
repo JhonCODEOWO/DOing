@@ -51,4 +51,14 @@ class ProjectsController {
             throw new Exception($ex->getMessage());
         }
     }
+
+    public function find(Request $req) {
+        $slug = $req->getUrlParamValue("slug");
+
+        $project = Project::where("url", $slug);
+
+        view("Projects/project", [
+            "project" => $project
+        ], "Layouts/main");
+    }
 }
