@@ -5,6 +5,7 @@ use Controllers\ProjectsController;
 use Controllers\UserController;
 use Core\JustArray\JustArray;
 use Middlewares\AuthMiddleware;
+use Middlewares\IsProjectOwner;
 use Routes\Router;
 
 require_once __DIR__ . '/../includes/app.php';
@@ -13,6 +14,7 @@ $router = new Router();
 
 //Registering routes.
 $router->get('/', [ProjectsController::class, 'index'], [AuthMiddleware::class]);
+$router->get('/project/{slug}', [ProjectsController::class, 'find'], [AuthMiddleware::class, IsProjectOwner::class]);
 $router->get('/newProject', [ProjectsController::class, 'create'], [AuthMiddleware::class]);
 $router->post('/newProject', [ProjectsController::class, 'store'], [AuthMiddleware::class]);
 $router->get('/profile', [UserController::class, 'viewProfile'], [AuthMiddleware::class]);
