@@ -2,7 +2,11 @@
 
 namespace Controllers;
 
+use Core\Auth;
+use Core\JustArray\JustArray;
 use Core\Validator;
+use Exception;
+use Models\Project;
 use Routes\Request;
 
 class ProjectsController {
@@ -11,7 +15,8 @@ class ProjectsController {
     }
 
     function create(Request $req){
-        view("Projects/create", [], 'Layouts/main');
+        $url = md5(uniqid());
+        view("Projects/create", ["url" => $url], 'Layouts/main');
     }
 
     function store(Request $req){
@@ -19,8 +24,31 @@ class ProjectsController {
         $validator = new Validator($body, [
             "title" => 'required',
             "description" => 'required',
+            "url" => "required|unique:projects,url"
         ]);
         
-        debug("Stores a project");
+        $errorsBag = $validator->validate();
+
+        if($errorsBag->hasErrors()) 
+            redirectTo("/newProject");
+
+         // A unique slug...
+        $owner = Auth::user()->id;
+
+        //Create the instance...
+        $project = new Project([
+            "title" => JustArray::find($body, "title"),
+            "description" => JustArray::find($body, "description"),
+            "url" => JustArray::find($body, "url"),
+            "owner" => $owner,
+        ]);
+
+        try {
+            $project->save();
+
+            redirectTo("/project/" . $project->url);
+        } catch (Exception $ex) {
+            throw new Exception($ex->getMessage());
+        }
     }
 }
