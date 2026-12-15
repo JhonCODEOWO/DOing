@@ -11,7 +11,12 @@ use Routes\Request;
 
 class ProjectsController {
     public function index(Request $req){
-        view("Projects/index", [], "Layouts/main");
+        $id = Auth::user()->id;
+        $projects = Project::where("owner", $id, false);
+
+        view("Projects/index", [
+            "projects" => $projects,
+        ], "Layouts/main");
     }
 
     function create(Request $req){
