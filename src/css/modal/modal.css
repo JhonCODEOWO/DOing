@@ -1,0 +1,15 @@
+.modalParent {
+    width: 100%;
+    height: 100%;
+    top: 0;
+    position: absolute;
+    backdrop-filter: blur(3px);
+    background-color: rgba(0, 0, 0, .5);
+    padding: 20% 20%;
+}
+
+.modalParent__closeBtn {
+    position: absolute;
+    top: 5%;
+    right: 10%;
+}
