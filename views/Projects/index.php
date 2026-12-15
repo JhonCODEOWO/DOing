@@ -1,1 +1,1 @@
-<h1>Tus proyectos</h1>
+<h1 class="projects-title">Tus proyectos</h1>
