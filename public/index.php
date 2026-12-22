@@ -2,6 +2,7 @@
 
 use Controllers\AuthController;
 use Controllers\ProjectsController;
+use Controllers\TasksController;
 use Controllers\UserController;
 use Core\JustArray\JustArray;
 use Middlewares\AuthMiddleware;
@@ -18,6 +19,7 @@ $router->get('/project/{slug}', [ProjectsController::class, 'find'], [AuthMiddle
 $router->get('/newProject', [ProjectsController::class, 'create'], [AuthMiddleware::class]);
 $router->post('/newProject', [ProjectsController::class, 'store'], [AuthMiddleware::class]);
 $router->get('/profile', [UserController::class, 'viewProfile'], [AuthMiddleware::class]);
+$router->get('/tasks/{projectId}', [TasksController::class, 'index'], [AuthMiddleware::class]);
 
 //Auth paths
 $router->get('/login', [AuthController::class, 'login']);
