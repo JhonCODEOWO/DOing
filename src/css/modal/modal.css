@@ -17,5 +17,14 @@
 .modalParent__Modal {
     position: relative;
     top: 50%;
-    transform: translateY(-50%);
+    transform: translateY(-50%) scale(0);
+    transition: transform .3s ease;
+}
+
+.modalParent__Modal.modalParent__Modal_Opened {
+    transform: translateY(-50%) scale(1);
+}
+
+.modalParent__Modal.modalParent__Modal_Closed {
+    transform: translateY(-50%) scale(0);
 }
