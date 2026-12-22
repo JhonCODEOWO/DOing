@@ -94,6 +94,15 @@ export class Modal {
         return this.opened;
     }
 
+    close(){
+        (this.getOpenedState())
+                ? this.deleteAnimationClass('block')
+                : this.deleteAnimationClass('none');
+
+        this.opened = false;
+        this.changeModalView('none');
+    }
+
     /**
      * Changes display style property to state argument value. It only admits `none` and `block` values.
      * @param {string} state The state that modal property class will be changed.
