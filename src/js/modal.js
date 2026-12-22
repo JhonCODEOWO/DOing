@@ -94,10 +94,14 @@ export class Modal {
         return this.opened;
     }
 
+    /**
+     * Close programmatically the current modal.
+     * @returns {void}
+     */
     close(){
-        (this.getOpenedState())
-                ? this.deleteAnimationClass('block')
-                : this.deleteAnimationClass('none');
+        if(!this.getOpenedState()) return;
+
+        this.deleteAnimationClass('block')
 
         this.opened = false;
         this.changeModalView('none');
