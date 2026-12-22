@@ -8,6 +8,14 @@ export class Modal {
 	<path fill="currentColor" fill-rule="evenodd" d="M799.855 166.312c.023.007.043.018.084.059l57.69 57.69c.041.041.052.06.059.084a.1.1 0 0 1 0 .069c-.007.023-.018.042-.059.083L569.926 512l287.703 287.703c.041.04.052.06.059.083a.12.12 0 0 1 0 .07c-.007.022-.018.042-.059.083l-57.69 57.69c-.041.041-.06.052-.084.059a.1.1 0 0 1-.069 0c-.023-.007-.042-.018-.083-.059L512 569.926L224.297 857.629c-.04.041-.06.052-.083.059a.12.12 0 0 1-.07 0c-.022-.007-.042-.018-.083-.059l-57.69-57.69c-.041-.041-.052-.06-.059-.084a.1.1 0 0 1 0-.069c.007-.023.018-.042.059-.083L454.073 512L166.371 224.297c-.041-.04-.052-.06-.059-.083a.12.12 0 0 1 0-.07c.007-.022.018-.042.059-.083l57.69-57.69c.041-.041.06-.052.084-.059a.1.1 0 0 1 .069 0c.023.007.042.018.083.059L512 454.073l287.703-287.702c.04-.041.06-.052.083-.059a.12.12 0 0 1 .07 0Z" />
 </svg>
 `
+
+    /**
+     * Animation classnames needed in modal to show animations.
+     */
+    animationClassNames = {
+        none: 'modalParent__Modal_Closed',
+        block: 'modalParent__Modal_Opened',
+    };
     /**
      * API Constructor
      * @param elements A object with button and modal elements {button, modal}
@@ -23,10 +31,8 @@ export class Modal {
         this.initializeComponents();
 
         this.buttonTrigger.onclick = (e) => {
-            this.changeOpenedState();
-            (this.getOpenedState())
-                ? this.changeModalView('block')
-                : this.changeModalView('none');
+            e.stopPropagation();
+            this.execChangeModal();
         }
     }
 
@@ -35,6 +41,14 @@ export class Modal {
         this.modal.classList.add('modalParent__Modal');
         this.modal.onclick = e => {
             e.stopPropagation();
+        }
+
+        /**
+         * Sets a handler for every transitionend in modal element.
+         */
+        this.modal.ontransitionend = (e) => {
+            if(e.target !== this.modal) return;
+            if(!this.getOpenedState()) this.parent.style.display = 'none';
         }
 
         //Setting up close button...
@@ -49,6 +63,7 @@ export class Modal {
         //Setting up parent element...
         const parent = document.createElement('div');
         this.parent = parent;
+        this.parent.style.display = 'none';
         this.parent.onclick = (e) => {
             e.stopPropagation();
             this.execChangeModal();
@@ -61,8 +76,6 @@ export class Modal {
 
         //Appending modal parent outside body
         body.after(parent);
-
-        this.changeModalView('none');
     }
 
     /**
@@ -87,8 +100,28 @@ export class Modal {
      * @returns {void}
      */
     changeModalView(state){
-        if(!state === 'none' || !state === 'block') return;
+        const supportedDisplayStates = ['none', 'block']
+        if(!supportedDisplayStates.includes(state)) return;
+        if(state === 'none') {
+            this.addModalStateAnimationClass(state);
+            return;
+        }
+
+        setTimeout(() => this.addModalStateAnimationClass(state), 10);
         this.parent.style.display = state;
+    }
+
+    addModalStateAnimationClass(state){
+        if(this.modal === null) return;
+        const className = this.animationClassNames[state];
+
+        this.modal.classList.add(className);
+    }
+
+    deleteAnimationClass(state){
+        const classNameToDelete = this.animationClassNames[state];
+        if(this.modal === null) return;
+        this.modal.classList.remove(classNameToDelete);
     }
 
     /**
@@ -96,9 +129,18 @@ export class Modal {
      * @returns {void}
      */
     execChangeModal(){
-        this.changeOpenedState();
+        let displayToApply = null;
+        
         (this.getOpenedState())
-                ? this.changeModalView('block')
-                : this.changeModalView('none');
+                ? displayToApply = 'block'
+                : displayToApply = 'none';
+        this.deleteAnimationClass(displayToApply);
+        
+        this.changeOpenedState();
+        
+        (this.getOpenedState())
+                ? displayToApply = 'block'
+                : displayToApply = 'none';
+        this.changeModalView(displayToApply);
     }
 }
